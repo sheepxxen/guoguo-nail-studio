@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台中美甲｜中興美甲｜果果居家美甲</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F5EEE0',
+                        secondary: '#E8DDCB',
+                        accent: '#A67C52',
+                        textDark: '#5D4037',
+                        textLight: '#8D6E63'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'hover': '0 10px 30px rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .bg-gradient-cream {
+                background: linear-gradient(135deg, #F9F3EE 0%, #E8DDD4 100%);
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F3EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4B8A0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C0A080;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 按钮悬停效果 */
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-hover:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        .btn-hover:hover:after {
+            left: 100%;
+        }
+        
+        /* 卡片悬停效果 */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-primary font-sans text-textDark">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-serif font-medium text-textDark">台中美甲｜中興美甲｜果果居家美甲</h1>
+            <div class="hidden md:flex items-center gap-6 mr-4">
+                <a href="#works" class="text-textDark hover:text-accent transition-all-300">作品展示</a>
+                <a href="#appointment" class="text-textDark hover:text-accent transition-all-300">預約方式</a>
+                <a href="#notice" class="text-textDark hover:text-accent transition-all-300">預約須知</a>
+                <a href="#price" class="text-textDark hover:text-accent transition-all-300">價目表</a>
+                <a href="#service" class="text-textDark hover:text-accent transition-all-300">售後服務</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://instagram.com/guoguoisonins_nail" target="_blank" class="btn-hover bg-accent hover:bg-accent/90 text-white px-6 py-2 rounded-full transition-all-300 shadow-soft hover:shadow-md">
+                    預約請私訊 Instagram
+                </a>
+                <a href="https://instagram.com/guoguoisonins_nail" target="_blank" class="text-accent hover:text-textDark transition-all-300">
+                    <i class="fa fa-instagram text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 px-4">
+        <div class="container mx-auto max-w-5xl">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/2" data-aos="fade-right" data-aos-duration="1000">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-light mb-6 leading-tight">
+                        質感美甲<br>
+                        <span class="font-medium">溫柔指尖的藝術</span>
+                    </h1>
+                    <p class="text-textLight text-lg mb-8 max-w-md">
+                        以細膩工藝與高品質材料，為您打造獨一無二的指尖風采。在舒適放鬆的環境中，享受專業的美甲服務。
+                    </p>
+                    <a href="https://instagram.com/guoguoisonins_nail" target="_blank" class="btn-hover inline-block bg-accent hover:bg-accent/90 text-white px-8 py-3 rounded-full transition-all-300 shadow-soft hover:shadow-md">
+                        預約服務
+                    </a>
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left" data-aos-duration="1000">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/70513ac60c824b6eb117594337a9b6ac.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=202512090707545C4538AD367CF2F5AFEA&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1765840075&x-signature=jbBQdCIwNwmlJ9%2FHLOUXHBIQRvY%3D" 
+                         alt="精美美甲作品" 
+                         class="w-full h-auto rounded-2xl shadow-soft">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 作品展示 -->
+    <section id="works" class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-medium mb-12 text-center" data-aos="fade-up">精選作品</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-xl shadow-soft card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3f8764e8aa6b4d018eaa2fc968e2da22~tplv-a9rns2rl98-image.image?rcl=20251209054555847E77C46815D66B5204&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767822367&x-signature=hC1TP6s5SdCbvRYW3x1VSXva9Uk%3D" 
+                         alt="美甲作品1" 
+                         class="w-full h-64 object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-soft card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/cbad4bb191e746a6bf65e10b4aaf81b0~tplv-a9rns2rl98-image.image?rcl=20251209054555847E77C46815D66B5204&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767822366&x-signature=iGJ2sEtAucfVqcGvprfrK1x%2Fnj8%3D" 
+                         alt="美甲作品2" 
+                         class="w-full h-64 object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-soft card-hover md:col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/9926a0eeb1ce47ca8b6395fd32818ec6~tplv-a9rns2rl98-image.image?rcl=20251209054555847E77C46815D66B5204&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767822366&x-signature=AJjoEVgD6b1D%2F7OA5O4XzXBJApw%3D" 
+                         alt="美甲作品3" 
+                         class="w-full h-64 object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約方式 -->
+    <section id="appointment" class="py-16 px-4 bg-secondary/30">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-medium mb-12 text-center" data-aos="fade-up">預約方式</h2>
+            <div class="bg-white rounded-2xl shadow-soft p-8 md:p-10" data-aos="fade-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/9926a0eeb1ce47ca8b6395fd32818ec6~tplv-a9rns2rl98-image.image?rcl=20251209054555847E77C46815D66B5204&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767822366&x-signature=AJjoEVgD6b1D%2F7OA5O4XzXBJApw%3D" 
+                             alt="美甲工具" 
+                             class="w-full h-auto rounded-xl shadow-soft">
+                    </div>
+                    <div>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="100">
+                                <div class="bg-accent/20 p-3 rounded-full text-accent">
+                                    <i class="fa fa-instagram text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-medium mb-2">Instagram 私訊預約</h3>
+                                    <p class="text-textLight">請透過 Instagram 私訊與我們聯繫，提供您的基本資訊與預約需求。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="200">
+                                <div class="bg-accent/20 p-3 rounded-full text-accent">
+                                    <i class="fa fa-picture-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-medium mb-2">提供款式照片</h3>
+                                    <p class="text-textLight">請提供您喜歡的美甲款式照片，以便我們了解您的需求並給予專業建議。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="300">
+                                <div class="bg-accent/20 p-3 rounded-full text-accent">
+                                    <i class="fa fa-calendar-check-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-medium mb-2">確認預約時間</h3>
+                                    <p class="text-textLight">我們將與您協調合適的預約時間，確認後請於24小時內完成預付訂金。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="400">
+                                <div class="bg-accent/20 p-3 rounded-full text-accent">
+                                    <i class="fa fa-credit-card text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-medium mb-2">預付訂金</h3>
+                                    <p class="text-textLight">預約確認後，請預付30%訂金以保留您的預約時段，訂金將於服務完成後抵扣。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約須知 -->
+    <section id="notice" class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-medium mb-12 text-center" data-aos="fade-up">預約須知</h2>
+            <div class="bg-primary rounded-2xl shadow-soft p-8 md:p-10" data-aos="fade-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-serif font-medium mb-6">服務須知</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight">為提供更好的服務品質，請提前10分鐘到達工作室。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight">請勿攜帶外食，工作室提供免費飲用水。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight">服務過程中，請將手機調至靜音模式，共同營造放鬆的環境。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight">如需使用洗手間，請提前告知美甲師。</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif font-medium mb-6">取消與改期政策</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>遲到超過15分鐘</strong>：將視為自動放棄預約，訂金不予退還。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>24小時前取消</strong>：可全額退還訂金或改期一次。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>24小時內取消</strong>：訂金不予退還，但可轉讓給他人使用。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>未出席預約</strong>：訂金不予退還，且需重新預約並支付訂金。</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 價目表 -->
+    <section id="price" class="py-16 px-4 bg-secondary/30">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-medium mb-12 text-center" data-aos="fade-up">價目表</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-aos="fade-up">
+                <!-- 單色美甲 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 card-hover">
+                    <h3 class="text-2xl font-serif font-medium mb-6 text-center">本甲</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">基礎單色</span>
+                            <span class="font-medium">NT$700</span>
+                        </div>
+                    
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">貓眼單色</span>
+                            <span class="font-medium">NT$850</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-textLight text-center">包含基礎保養、修型、上色</p>
+                </div>
+                
+                <!-- 造型美甲 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 card-hover">
+                    <h3 class="text-2xl font-serif font-medium mb-6 text-center">本甲款式</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">暈染</span>
+                            <span class="font-medium">NT$900</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">鏡面</span>
+                            <span class="font-medium">NT$900</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">排鑽</span>
+                            <span class="font-medium">NT$950</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">複雜</span>
+                            <span class="font-medium">NT$1000起</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-textLight text-center">依難度與設計复杂度調整價格</p>
+                  <p class="text-sm text-textLight text-center">❤會事先討論報價❤</p>
+                </div>
+                
+                <!-- 手部護理 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 card-hover">
+                    <h3 class="text-2xl font-serif font-medium mb-6 text-center">甲片延長</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">單指</span>
+                            <span class="font-medium">NT$80</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">十指全延</span>
+                            <span class="font-medium">NT$600</span>
+                        </div>
+                      
+                    </div>
+                    <p class="text-sm text-textLight text-center">計算方式：        </p>
+                  <p class="text-sm text-textLight text-center">全延單色=600+700</p>
+                   <p class="text-sm text-textLight text-center">❤甲片延長採用淺貼延長❤</p>
+                </div>
+                
+                <!-- 延甲服務 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 card-hover">
+                    <h3 class="text-2xl font-serif font-medium mb-6 text-center">卸甲</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">本甲</span>
+                            <span class="font-medium">NT$150</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                            <span class="text-textLight">延長</span>
+                            <span class="font-medium">NT$200</span>
+                        </div>   
+                                  <div class="mt-8 text-center text-textLight text-sm" data-aos="fade-up">
+            </div>
+        </div>
+                                  </div>
+            <div class="mt-12 mb-4 text-center text-textLight text-sm" data-aos="fade-up">
+                <div class="mx-auto max-w-2xl">
+                    <p>* 價格僅供參考，實際收費將依據設計复杂度、材料使用量及服務時間調整</p>
+                    <p class="mt-2">* 新客及學生(憑證)可享9折優惠</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 售後服務 -->
+    <section id="service" class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-medium mb-12 text-center" data-aos="fade-up">售後服務</h2>
+            <div class="bg-primary rounded-2xl shadow-soft p-8 md:p-10" data-aos="fade-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3f8764e8aa6b4d018eaa2fc968e2da22~tplv-a9rns2rl98-image.image?rcl=20251209054555847E77C46815D66B5204&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767822367&x-signature=hC1TP6s5SdCbvRYW3x1VSXva9Uk%3D" 
+                             alt="美甲作品" 
+                             class="w-full h-auto rounded-xl shadow-soft">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif font-medium mb-6">保固服務</h3>
+                        <p class="text-textLight mb-6">
+                            我們重視每位顧客的體驗，提供完善的售後服務，確保您對美甲作品的滿意度。
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>非人為損壞</strong>：服務完成後7天內，若發生非人为因素造成的美甲損壞（如：指甲斷裂、顏色剝落等），可免費修補。</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>人為損壞</strong>：因個人使用不當造成的損壞，提供半價修補服務（限服務完成後14天內）。</p>
+                            </li>
+                          
+                            <li class="flex items-start gap-3">
+                                <div class="min-w-[24px] pt-1">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                </div>
+                                <p class="text-textLight"><strong>保固流程</strong>：請透過Instagram私訊提供問題照片，我們將盡快回覆並安排修補時間。</p>
+                            </li>
+                        </ul>
+                        <div class="mt-8">
+                            <p class="text-textLight font-medium">注意事項：</p>
+                            <p class="text-textLight text-sm mt-2">
+                                1.保固服務僅適用於正常使用情況下的損壞，不包括因劇烈運動、化學物品接觸、咬指甲等不良習慣造成的損壞。美甲施作完成後不代表指甲變成穿山甲
+                              刀槍不入，常用指尖做事或是菜刀切到甲面都有可能導致剝落或是斷裂過了售後期無法做修補售後。
+                            </p>
+                          <p class="text-textLight text-sm mt-2">2.異素材類飾品無法保證持久度（鏡面粉 閃片等）後期可能會出現指尖剝落的狀況，想試做的寶寶務必熟知此點
+                            
+                          </p>
+                          <p class="text-textLight text-sm mt-2">3.本店技術不足尚無法接待完美主義的寶貝，施作當下有任何問題都可以提出來討論解決，謝謝寶貝們對我的支持與包容
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="py-12 px-4 bg-textDark text-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-serif font-medium mb-2">台中美甲｜中興美甲｜果果居家美甲</h2>
+                    <p class="text-white/70">溫柔指尖的藝術</p>
+                </div>
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="flex items-center gap-4 mb-4">
+                        <a href="https://instagram.com/guoguoisonins_nail" target="_blank" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all-300">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                    </div>
+                    <p class="text-white/70 text-sm">@guoguoisonins_nail</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回頂部按鈕 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-accent/90 hover:bg-accent text-white p-3 rounded-full shadow-md transition-all-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 初始化AOS動畫庫
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            // 導航欄滾動效果
+            const navbar = document.getElementById('navbar');
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('py-2', 'shadow-md');
+                    navbar.classList.remove('py-4', 'shadow-sm');
+                    
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    navbar.classList.add('py-4', 'shadow-sm');
+                    navbar.classList.remove('py-2', 'shadow-md');
+                    
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // 返回頂部按鈕
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
